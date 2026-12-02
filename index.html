@@ -285,6 +285,10 @@
   /* Choice exercise */
   .choice-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:14px; }
   .choice-list li{ line-height:2.2; }
+  .choice-img{
+    display:block; width:auto; max-width:300px; max-height:200px;
+    margin:0 0 6px 26px; border:1px solid var(--line); border-radius:8px; background:var(--paper);
+  }
   .choice-list .qnum{ font-family:"IBM Plex Mono",monospace; color:var(--ink-faint); font-size:.85rem; margin-right:4px; }
   .choice-pill{
     display:inline-block; padding:5px 13px; border-radius:16px; border:1.5px solid var(--line-strong);
@@ -498,7 +502,7 @@ function renderChoice(exId, qs, shuffle){
     let optsHtml = '';
     const opts = shuffle ? shuffleArr(q.options) : q.options;
     opts.forEach(opt=>{ optsHtml += '<span class="choice-pill" data-opt="'+opt+'">'+opt+'</span>'; });
-    li.innerHTML = '<span class="qnum">'+(i+1)+'</span> '+q.text+' '+optsHtml+' '+q.suffix;
+    li.innerHTML = (q.img ? '<img class="choice-img" src="'+q.img+'" alt="'+(q.alt||'')+'" loading="lazy">' : '') + '<span class="qnum">'+(i+1)+'</span> '+q.text+' '+optsHtml+' '+q.suffix;
     li.querySelectorAll('.choice-pill').forEach(pill=>{
       pill.onclick = ()=>{
         li.querySelectorAll('.choice-pill').forEach(p=>p.classList.remove('selected','correct','incorrect'));
@@ -1709,7 +1713,7 @@ const TOPICS = [
     {type:'p', html:"Every house has different <strong>rooms</strong>, and each room has its own <strong>verbs</strong> &mdash; the everyday things we do there. In this unit you will learn the names of the rooms in a house and the activities that go with them."},
     {type:'reftable', headers:["Room","Typical furniture","Verbs you do there"], rows:[
       ["<strong>Kitchen</strong>","fridge, cooker, sink","<strong>cook</strong> dinner, <strong>do</strong> the washing-up, <strong>set</strong> the table"],
-      ["<strong>Living room / lounge</strong>","sofa, TV, bookshelves","<strong>watch</strong> TV, <strong>read</strong> a book, <strong>hoover</strong> the floor, <strong>relax</strong>"],
+      ["<strong>Living room / lounge</strong>","sofa, TV, bookshelves","<strong>watch</strong> TV, <strong>read</strong> a book, <strong>vacuum</strong> the floor, <strong>relax</strong>"],
       ["<strong>Bedroom</strong>","bed, wardrobe, bedside lamp","<strong>sleep</strong>, <strong>get dressed</strong>, <strong>make</strong> the bed, <strong>tidy up</strong>"],
       ["<strong>Bathroom</strong>","shower, bath, sink, mirror","<strong>have</strong> a shower, <strong>brush</strong> your teeth, <strong>wash</strong> your face"],
       ["<strong>Dining room</strong>","table, chairs, sideboard","<strong>have</strong> dinner, <strong>lay / set</strong> the table"],
@@ -1718,10 +1722,14 @@ const TOPICS = [
       ["<strong>Garage</strong>","car, tools, bicycle","<strong>park</strong> the car, <strong>fix</strong> the bicycle"],
       ["<strong>Garden / balcony</strong>","lawn, flowers, garden table","<strong>water</strong> the plants, <strong>do</strong> the gardening, <strong>have</strong> a barbecue"]
     ]},
-    {type:'reading', title:"A Tour of My New Flat", html:"<p>Last month I moved into a small flat on the first floor. It has three main rooms: a kitchen, a living room and a bedroom, plus a tiny bathroom and a hallway. When I come home, I <strong>take off</strong> my coat and shoes in the hallway and <strong>hang up</strong> my coat on the rack.</p><p>I spend most of my time in the kitchen. I <strong>cook</strong> dinner there and <strong>do</strong> the washing-up straight afterwards, because I hate leaving dirty plates in the sink. I <strong>set</strong> the table for two, because my flatmate and I eat together. She <strong>does</strong> the laundry on Tuesdays and I <strong>do</strong> it on Thursdays, so we never argue about the washing machine.</p><p>At the weekend we clean the flat together. I <strong>hoover</strong> the living room and mop the bathroom floor, while she <strong>waters</strong> the plants on the balcony. In the bedroom I <strong>make</strong> the bed, <strong>get dressed</strong> and read for twenty minutes before I sleep. I also have a small study at the end of the hall, where I <strong>do</strong> my homework and <strong>work</strong> from home twice a week.</p><p>Every room in the flat has its own job, and I like it that way. It is small, but it feels like home.</p>"},
+    {type:'reading', title:"A Tour of My New Flat", html:"<p>Last month I moved into a small flat on the first floor. It has three main rooms: a kitchen, a living room and a bedroom, plus a tiny bathroom and a hallway. When I come home, I <strong>take off</strong> my coat and shoes in the hallway and <strong>hang up</strong> my coat on the rack.</p><p>I spend most of my time in the kitchen. I <strong>cook</strong> dinner there and <strong>do</strong> the washing-up straight afterwards, because I hate leaving dirty plates in the sink. I <strong>set</strong> the table for two, because my flatmate and I eat together. She <strong>does</strong> the laundry on Tuesdays and I <strong>do</strong> it on Thursdays, so we never argue about the washing machine.</p><p>At the weekend we clean the flat together. I <strong>vacuum</strong> the living room and mop the bathroom floor, while she <strong>waters</strong> the plants on the balcony. In the bedroom I <strong>make</strong> the bed, <strong>get dressed</strong> and read for twenty minutes before I sleep. I also have a small study at the end of the hall, where I <strong>do</strong> my homework and <strong>work</strong> from home twice a week.</p><p>Every room in the flat has its own job, and I like it that way. It is small, but it feels like home.</p>"},
+    {type:'exercise', id:'t15ex1'},
+    {type:'image', src:"kitchen.png", alt:"A kitchen with a microwave, a sink, a red kettle, a cooker and a fridge-freezer.",
+      caption:"A typical kitchen. Can you name the five things you can see?"
+    },
     {type:'bubbles', items:[
       "I <b>cook dinner</b> and <b>do the washing-up</b> in the kitchen every evening.",
-      "Dad is <b>hoovering</b> the living room while Mum is <b>making the bed</b>.",
+      "Dad is <b>vacuuming</b> the living room while Mum is <b>making the bed</b>.",
       "Please <b>take off</b> your shoes in the hallway when you come in.",
       "She <b>works from home</b>, so she <b>does her homework</b> in the study."
     ]},
@@ -1732,7 +1740,7 @@ const TOPICS = [
       "<b>Do or make?</b>",
       "&bull; <b>Do</b>: do the washing-up, do the laundry, do the gardening, do your homework.",
       "&bull; <b>Make</b>: make the bed, make a cup of tea, make dinner.",
-      "<b>Spelling tip:</b> after <i>he, she, it</i> remember the <b>-s</b>: <i>He <b>hoovers</b> the living room every Friday.</i>"
+      "<b>Spelling tip:</b> after <i>he, she, it</i> remember the <b>-s</b>: <i>He <b>vacuums</b> the living room every Friday.</i>"
     ]},
     {type:'mistakes',
       wrong:[
@@ -1758,7 +1766,7 @@ const TOPICS = [
       qs:[
         {text:"Why does the writer do the washing-up straight after dinner?", options:["Because he hates leaving dirty plates in the sink","Because his flatmate is never at home"], suffix:"", answer:"Because he hates leaving dirty plates in the sink"},
         {text:"Who does the laundry on Tuesdays?", options:["The writer","His flatmate"], suffix:"", answer:"His flatmate"},
-        {text:"What does the writer do in the living room at the weekend?", options:["He hoovers it","He waters the plants"], suffix:"", answer:"He hoovers it"},
+        {text:"What does the writer do in the living room at the weekend?", options:["He vacuums it","He waters the plants"], suffix:"", answer:"He vacuums it"},
         {text:"Where does the writer do his homework?", options:["In the study at the end of the hall","In the kitchen"], suffix:"", answer:"In the study at the end of the hall"},
         {text:"How often does the writer work from home?", options:["Twice a week","Every day"], suffix:"", answer:"Twice a week"},
         {text:"Where does the writer hang his coat?", options:["On the rack in the hallway","In the bedroom"], suffix:"", answer:"On the rack in the hallway"}
@@ -1778,7 +1786,7 @@ const TOPICS = [
       ]
     },
     { type:'cloze', id:'t15ex3', tag:'15.3', title:"Complete the sentences", instr:"Choose the correct verb from the box to complete each sentence.",
-      bank:["cook","do","hoover","make","park","set","tidy","water"],
+      bank:["cook","do","vacuum","make","park","set","tidy","water"],
       lines:[
         "It is your turn to {0} the table — dinner is nearly ready.",
         "It is your turn to {1} the washing-up after the meal.",
@@ -1793,7 +1801,7 @@ const TOPICS = [
         ["set"],
         ["do"],
         ["cook"],
-        ["hoover"],
+        ["vacuum"],
         ["make"],
         ["park"],
         ["water"],
@@ -1809,6 +1817,15 @@ const TOPICS = [
         {text:"I parked the car", options:["in the garage","in the garden"], suffix:"because it started to rain.", answer:"in the garage"},
         {text:"The children are playing", options:["on the balcony","in the balcony"], suffix:"while I cook dinner.", answer:"on the balcony"},
         {text:"", options:["Do you watch TV","Are you watch TV"], suffix:"in the living room or in the bedroom?", answer:"Do you watch TV"}
+      ]
+    },
+    { type:'choice', id:'t15ex5', tag:'15.5', title:"Name the kitchen items", instr:"Look at each picture and choose the correct kitchen word.", shuffle:true,
+      qs:[
+        {img:"fridge.png", alt:"A tall white fridge-freezer with four snowflake symbols", text:"This is a", options:["fridge","sink","kettle"], suffix:".", answer:"fridge"},
+        {img:"kettle.png", alt:"A red electric kettle standing on a kitchen worktop", text:"This is a", options:["microwave","kettle","cooker"], suffix:".", answer:"kettle"},
+        {img:"microwave.png", alt:"A silver microwave with a dial and buttons", text:"This is a", options:["toaster","fridge","microwave"], suffix:".", answer:"microwave"},
+        {img:"ovenn_or_cooker.png", alt:"A cooker with a four-burner gas hob and an oven below", text:"This is a", options:["cooker","cupboard","dishwasher"], suffix:".", answer:"cooker"},
+        {img:"sink.png", alt:"A kitchen sink with a tap and a drainer", text:"This is a", options:["bath","sink","cooker"], suffix:".", answer:"sink"}
       ]
     }
   ]
@@ -1852,6 +1869,7 @@ function renderApp(){
       else if(b.type==='illustration') html += '<figure class="illustration-card">'+b.svg+'<figcaption>'+b.caption+'</figcaption></figure>';
       else if(b.type==='image') html += '<figure class="illustration-card"><img src="'+b.src+'" alt="'+(b.alt||'')+'" loading="lazy"><figcaption>'+b.caption+'</figcaption></figure>';
       else if(b.type==='reading') html += '<div class="reading-card"><h4>'+b.title+'</h4><div class="reading-text">'+b.html+'</div></div>';
+      else if(b.type==='exercise') html += '<div class="exercise-slot" id="slot-'+b.id+'"></div>';
       else if(b.type==='reftable') html += '<div style="overflow-x:auto"><table class="ref-table"><thead><tr>'+b.headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+b.rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
       else if(b.type==='pron') html += '<div class="pron-card"><h4>'+b.title+'</h4><p class="pron-instr">'+b.instr+'</p><ul class="pron-list">'+b.words.map(w=>'<li class="pron-item" onclick="this.classList.toggle(\'checked\')"><span class="pron-check">&#10003;</span><span class="pron-word">'+w+'</span></li>').join('')+'</ul><audio class="pron-audio" controls preload="metadata" aria-label="Pronunciation recording: '+b.src+'"><source src="'+b.src+'" type="audio/mpeg">Your browser does not support audio &mdash; <a href="'+b.src+'">open '+b.src+'</a>.</audio><p class="pron-note">'+b.note+'</p></div>';
     });
@@ -1870,7 +1888,8 @@ function renderApp(){
         controls = '<button class="btn" onclick="checkChoice(\''+ex.id+'\')">Check answers</button> <button class="btn secondary" onclick="revealChoice(\''+ex.id+'\')">Reveal answers</button> <button class="btn secondary" onclick="resetChoice(\''+ex.id+'\')">Reset</button> <span class="score" id="'+ex.id+'-score"></span>';
         exDiv.innerHTML = '<h3><span class="exercise-num">'+ex.tag+'</span>'+ex.title+'</h3><p class="instructions">'+ex.instr+'</p><ul class="choice-list" id="'+ex.id+'-list"></ul><div class="exercise-controls">'+controls+'</div>';
       }
-      bodyWrap.appendChild(exDiv);
+      const slot = bodyWrap.querySelector('#slot-'+ex.id);
+      if(slot) slot.replaceWith(exDiv); else bodyWrap.appendChild(exDiv);
     });
 
     root.appendChild(bodyWrap);
