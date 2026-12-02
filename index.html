@@ -342,7 +342,7 @@
   <div class="top-masthead-inner">
     <p class="kicker">Interactive workbook for Roch</p>
     <h1>Unit 1 Interactive Workbook</h1>
-    <p class="progress-note">12 interactive units &mdash; grammar, vocabulary, reading, and practice.</p>
+    <p class="progress-note">15 interactive units &mdash; grammar, vocabulary, reading, and practice.</p>
   </div>
 </div>
 
@@ -358,7 +358,7 @@
 <div class="wrap">
   <div class="closing-note">
     <h3>Keep Practising!</h3>
-    <p>12 essential units completed &mdash; review your answers, master the rules, and check back for more units soon.</p>
+    <p>15 essential units completed &mdash; review your answers, master the rules, and check back for more units soon.</p>
   </div>
   <footer>
     Original explanations, examples, and exercises by the author. Diagrams on this page are original illustrations, redrawn for this workbook.
@@ -1696,6 +1696,119 @@ const TOPICS = [
         ["delete"],
         ["send"],
         ["search"]
+      ]
+    }
+  ]
+},
+
+/* =========================================================
+   Unit 15: Rooms of the House and the Verbs We Do There
+   ========================================================= */
+{ id:'t15', num:15, title:"Rooms of the House",
+  blocks:[
+    {type:'p', html:"Every house has different <strong>rooms</strong>, and each room has its own <strong>verbs</strong> &mdash; the everyday things we do there. In this unit you will learn the names of the rooms in a house and the activities that go with them."},
+    {type:'reftable', headers:["Room","Typical furniture","Verbs you do there"], rows:[
+      ["<strong>Kitchen</strong>","fridge, cooker, sink","<strong>cook</strong> dinner, <strong>do</strong> the washing-up, <strong>set</strong> the table"],
+      ["<strong>Living room / lounge</strong>","sofa, TV, bookshelves","<strong>watch</strong> TV, <strong>read</strong> a book, <strong>hoover</strong> the floor, <strong>relax</strong>"],
+      ["<strong>Bedroom</strong>","bed, wardrobe, bedside lamp","<strong>sleep</strong>, <strong>get dressed</strong>, <strong>make</strong> the bed, <strong>tidy up</strong>"],
+      ["<strong>Bathroom</strong>","shower, bath, sink, mirror","<strong>have</strong> a shower, <strong>brush</strong> your teeth, <strong>wash</strong> your face"],
+      ["<strong>Dining room</strong>","table, chairs, sideboard","<strong>have</strong> dinner, <strong>lay / set</strong> the table"],
+      ["<strong>Hallway</strong>","coat rack, shoes, mirror","<strong>come in</strong>, <strong>take off</strong> and <strong>hang up</strong> your coat"],
+      ["<strong>Study / home office</strong>","desk, computer, bookcase","<strong>do</strong> your homework, <strong>work</strong> from home"],
+      ["<strong>Garage</strong>","car, tools, bicycle","<strong>park</strong> the car, <strong>fix</strong> the bicycle"],
+      ["<strong>Garden / balcony</strong>","lawn, flowers, garden table","<strong>water</strong> the plants, <strong>do</strong> the gardening, <strong>have</strong> a barbecue"]
+    ]},
+    {type:'reading', title:"A Tour of My New Flat", html:"<p>Last month I moved into a small flat on the first floor. It has three main rooms: a kitchen, a living room and a bedroom, plus a tiny bathroom and a hallway. When I come home, I <strong>take off</strong> my coat and shoes in the hallway and <strong>hang up</strong> my coat on the rack.</p><p>I spend most of my time in the kitchen. I <strong>cook</strong> dinner there and <strong>do</strong> the washing-up straight afterwards, because I hate leaving dirty plates in the sink. I <strong>set</strong> the table for two, because my flatmate and I eat together. She <strong>does</strong> the laundry on Tuesdays and I <strong>do</strong> it on Thursdays, so we never argue about the washing machine.</p><p>At the weekend we clean the flat together. I <strong>hoover</strong> the living room and mop the bathroom floor, while she <strong>waters</strong> the plants on the balcony. In the bedroom I <strong>make</strong> the bed, <strong>get dressed</strong> and read for twenty minutes before I sleep. I also have a small study at the end of the hall, where I <strong>do</strong> my homework and <strong>work</strong> from home twice a week.</p><p>Every room in the flat has its own job, and I like it that way. It is small, but it feels like home.</p>"},
+    {type:'bubbles', items:[
+      "I <b>cook dinner</b> and <b>do the washing-up</b> in the kitchen every evening.",
+      "Dad is <b>hoovering</b> the living room while Mum is <b>making the bed</b>.",
+      "Please <b>take off</b> your shoes in the hallway when you come in.",
+      "She <b>works from home</b>, so she <b>does her homework</b> in the study."
+    ]},
+    {type:'notes', items:[
+      "<b>Rooms and prepositions:</b>",
+      "&bull; Use <b>in</b> for rooms: <i>in the kitchen, in the bedroom, in the bathroom</i>.",
+      "&bull; Also <b>in</b> the garden, the hallway and the garage &mdash; but <b>on</b> the balcony and <b>at</b> home.",
+      "<b>Do or make?</b>",
+      "&bull; <b>Do</b>: do the washing-up, do the laundry, do the gardening, do your homework.",
+      "&bull; <b>Make</b>: make the bed, make a cup of tea, make dinner.",
+      "<b>Spelling tip:</b> after <i>he, she, it</i> remember the <b>-s</b>: <i>He <b>hoovers</b> the living room every Friday.</i>"
+    ]},
+    {type:'mistakes',
+      wrong:[
+        "He is make the bed every morning.",
+        "My mother do the washing-up every evening.",
+        "I parked the car in the garden.",
+        "She waters the flowers in the balcony.",
+        "We usually have the dinner in the dining room.",
+        "She is hang up her coat in the hallway."
+      ],
+      right:[
+        "He makes the bed every morning. (add -s for he/she/it)",
+        "My mother does the washing-up every evening. ('do' becomes 'does')",
+        "I parked the car in the garage. (the car goes in the garage, not the garden)",
+        "She waters the flowers on the balcony. (use 'on' with balcony)",
+        "We usually have dinner in the dining room. (no 'the' with meals: have dinner)",
+        "She is hanging up her coat in the hallway. (use verb-ing after 'is')"
+      ]
+    }
+  ],
+  exercises:[
+    { type:'choice', id:'t15ex1', tag:'15.1', title:"Reading comprehension: A Tour of My New Flat", instr:"Select the correct answer based on the reading passage.",
+      qs:[
+        {text:"Why does the writer do the washing-up straight after dinner?", options:["Because he hates leaving dirty plates in the sink","Because his flatmate is never at home"], suffix:"", answer:"Because he hates leaving dirty plates in the sink"},
+        {text:"Who does the laundry on Tuesdays?", options:["The writer","His flatmate"], suffix:"", answer:"His flatmate"},
+        {text:"What does the writer do in the living room at the weekend?", options:["He hoovers it","He waters the plants"], suffix:"", answer:"He hoovers it"},
+        {text:"Where does the writer do his homework?", options:["In the study at the end of the hall","In the kitchen"], suffix:"", answer:"In the study at the end of the hall"},
+        {text:"How often does the writer work from home?", options:["Twice a week","Every day"], suffix:"", answer:"Twice a week"},
+        {text:"Where does the writer hang his coat?", options:["On the rack in the hallway","In the bedroom"], suffix:"", answer:"On the rack in the hallway"}
+      ]
+    },
+    { type:'match', id:'t15ex2', tag:'15.2', title:"Match the room to the verb", instr:"Click a room on the left, then click the verb you do there on the right.",
+      leftLabel:"Room", rightLabel:"Verb",
+      pairs:[
+        {desc:"Kitchen", key:"kit", label:"cook dinner"},
+        {desc:"Bedroom", key:"bed", label:"make the bed"},
+        {desc:"Bathroom", key:"bath", label:"have a shower"},
+        {desc:"Living room", key:"liv", label:"watch TV"},
+        {desc:"Study", key:"stu", label:"do your homework"},
+        {desc:"Garage", key:"gar", label:"park the car"},
+        {desc:"Garden", key:"gar2", label:"water the plants"},
+        {desc:"Dining room", key:"din", label:"have dinner"}
+      ]
+    },
+    { type:'cloze', id:'t15ex3', tag:'15.3', title:"Complete the sentences", instr:"Choose the correct verb from the box to complete each sentence.",
+      bank:["cook","do","hoover","make","park","set","tidy","water"],
+      lines:[
+        "It is your turn to {0} the table — dinner is nearly ready.",
+        "It is your turn to {1} the washing-up after the meal.",
+        "I want to {2} dinner for my parents this weekend.",
+        "Could you {3} the living room? There are crumbs everywhere.",
+        "She asked me to {4} the bed before the guests arrive.",
+        "We need to {5} the car in the garage before it gets dark.",
+        "Please {6} the plants on the balcony every morning.",
+        "I promised to {7} my bedroom before dinner."
+      ],
+      answers:[
+        ["set"],
+        ["do"],
+        ["cook"],
+        ["hoover"],
+        ["make"],
+        ["park"],
+        ["water"],
+        ["tidy"]
+      ]
+    },
+    { type:'choice', id:'t15ex4', tag:'15.4', title:"Choose the correct form", instr:"Select the correct option to complete each sentence.", shuffle:true,
+      qs:[
+        {text:"He", options:["makes the bed","make the bed"], suffix:"every morning before school.", answer:"makes the bed"},
+        {text:"", options:["I do the laundry","I make the laundry"], suffix:"in the utility room on Mondays.", answer:"I do the laundry"},
+        {text:"My grandmother", options:["waters the flowers","water the flowers"], suffix:"in the garden every day.", answer:"waters the flowers"},
+        {text:"We usually have dinner", options:["in the dining room","on the dining room"], suffix:"at seven o'clock.", answer:"in the dining room"},
+        {text:"I parked the car", options:["in the garage","in the garden"], suffix:"because it started to rain.", answer:"in the garage"},
+        {text:"The children are playing", options:["on the balcony","in the balcony"], suffix:"while I cook dinner.", answer:"on the balcony"},
+        {text:"", options:["Do you watch TV","Are you watch TV"], suffix:"in the living room or in the bedroom?", answer:"Do you watch TV"}
       ]
     }
   ]
