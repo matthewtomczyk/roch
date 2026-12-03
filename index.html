@@ -346,7 +346,7 @@
   <div class="top-masthead-inner">
     <p class="kicker">Interactive workbook for Roch</p>
     <h1>Unit 1 Interactive Workbook</h1>
-    <p class="progress-note">15 interactive units &mdash; grammar, vocabulary, reading, and practice.</p>
+    <p class="progress-note">16 interactive units &mdash; grammar, vocabulary, reading, and practice.</p>
   </div>
 </div>
 
@@ -362,7 +362,7 @@
 <div class="wrap">
   <div class="closing-note">
     <h3>Keep Practising!</h3>
-    <p>15 essential units completed &mdash; review your answers, master the rules, and check back for more units soon.</p>
+    <p>16 essential units completed &mdash; review your answers, master the rules, and check back for more units soon.</p>
   </div>
   <footer>
     Original explanations, examples, and exercises by the author. Diagrams on this page are original illustrations, redrawn for this workbook.
@@ -1826,6 +1826,104 @@ const TOPICS = [
         {img:"microwave.png", alt:"A silver microwave with a dial and buttons", text:"This is a", options:["toaster","fridge","microwave"], suffix:".", answer:"microwave"},
         {img:"ovenn_or_cooker.png", alt:"A cooker with a four-burner gas hob and an oven below", text:"This is a", options:["cooker","cupboard","dishwasher"], suffix:".", answer:"cooker"},
         {img:"sink.png", alt:"A kitchen sink with a tap and a drainer", text:"This is a", options:["bath","sink","cooker"], suffix:".", answer:"sink"}
+      ]
+    }
+  ]
+},
+
+/* =========================================================
+   Unit 16: To vs. For
+   ========================================================= */
+{ id:'t16', num:16, title:"To vs. For",
+  blocks:[
+    {type:'p', html:"When we want to say <strong>where</strong> something is going or <strong>why</strong> we do it, we use <strong>to</strong> or <strong>for</strong>. <strong>To</strong> shows <strong>direction</strong> and comes <strong>before a verb</strong> (the infinitive). <strong>For</strong> shows <strong>purpose, a person who benefits, or a length of time</strong>, and it comes <strong>before a noun</strong> or an <strong>-ing</strong> verb."},
+    {type:'reftable', headers:["Use","Word","Example"], rows:[
+      ["<strong>Direction / destination</strong>","to","I'm going <strong>to</strong> the dentist at four."],
+      ["<strong>Before a verb (the infinitive)</strong>","to","I want <strong>to</strong> learn English."],
+      ["<strong>The end of a journey or a period</strong>","to","from Monday <strong>to</strong> Friday"],
+      ["<strong>Somebody receives something</strong>","to","She gave the book <strong>to</strong> me."],
+      ["<strong>Who a thing is for</strong>","for","This gift is <strong>for</strong> my sister."],
+      ["<strong>Purpose with a noun or -ing</strong>","for","I need a knife <strong>for</strong> cutting the bread."],
+      ["<strong>Length of time (how long)</strong>","for","We waited <strong>for</strong> an hour."],
+      ["<strong>Exchange or price</strong>","for","I exchanged dollars <strong>for</strong> pounds."]
+    ]},
+    {type:'bubbles', items:[
+      "I'm going <b>to</b> the cinema <b>to</b> see a new film.",
+      "I made this cake <b>for</b> you &mdash; I hope you like it!",
+      "We waited <b>for</b> twenty minutes, but the bus never came.",
+      "Can you give the parcel <b>to</b> the man at the door?"
+    ]},
+    {type:'notes', items:[
+      "<b>The golden rules:</b>",
+      "&bull; <b>To + verb</b>: I want <b>to eat</b>, she needs <b>to sleep</b>, it is important <b>to try</b>.",
+      "&bull; <b>For + noun / -ing</b>: a present <b>for you</b>, good <b>for your health</b>, a tool <b>for opening</b> tins.",
+      "<b>Which verb takes which word?</b>",
+      "&bull; <b>give, send, bring, take, show, tell, write, offer</b> + <b>to</b>: Send the email <b>to</b> me.",
+      "&bull; <b>buy, make, cook, choose, do</b> + <b>for</b>: I'll buy a ticket <b>for</b> you.",
+      "<b>Time:</b> use <b>for</b> with a period (<i>for two hours, for ten years</i>) and <b>since</b> with a starting point (<i>since Monday</i>). Never say <i>since two hours</i>."
+    ]},
+    {type:'mistakes',
+      wrong:[
+        "I bought a birthday gift to my mum.",
+        "I've been waiting for you since two hours.",
+        "Give the book for me, please.",
+        "It's important for go to bed early.",
+        "I'm waiting to the bus.",
+        "She is learning English for get a better job."
+      ],
+      right:[
+        "I bought a birthday gift for my mum. ('buy' takes 'for', not 'to')",
+        "I've been waiting for two hours. ('for' + a period of time; 'since' + a starting point)",
+        "Give the book to me, please. ('give' takes 'to')",
+        "It's important to go to bed early. ('to' + base verb)",
+        "I'm waiting for the bus. (the verb 'wait' is followed by 'for')",
+        "She is learning English to get a better job. (to + base verb when the purpose is an action)"
+      ]
+    }
+  ],
+  exercises:[
+    { type:'cloze', id:'t16ex1', tag:'16.1', title:"Complete with to or for", instr:"Fill in each blank with to or for.",
+      lines:[
+        "I'm going {0|given:to} the shop to buy some milk.",
+        "I bought these flowers {1} my mother.",
+        "She gave the keys {2} me.",
+        "We waited {3} the bus for twenty minutes.",
+        "This present is {4} you &mdash; happy birthday!",
+        "I've lived in Leeds {5} three years.",
+        "Are you coming {6} the party on Friday?",
+        "It takes an hour {7} get to the airport."
+      ],
+      answers:[
+        ["to"],
+        ["for"],
+        ["to"],
+        ["for"],
+        ["for"],
+        ["for"],
+        ["to"],
+        ["to"]
+      ]
+    },
+    { type:'choice', id:'t16ex2', tag:'16.2', title:"Choose to or for", instr:"Select the correct word to complete each sentence.", shuffle:true,
+      qs:[
+        {text:"I walked", options:["to","for"], suffix:"the library to return my book.", answer:"to"},
+        {text:"This parcel is", options:["to","for"], suffix:"my aunt in Warsaw.", answer:"for"},
+        {text:"I've lived in this flat", options:["for","to"], suffix:"three years.", answer:"for"},
+        {text:"Can you lend", options:["to","for"], suffix:"me your pen for a moment?", answer:"to"},
+        {text:"What are you saving money", options:["to","for"], suffix:"?", answer:"for"},
+        {text:"I'm exhausted. I need", options:["to","for"], suffix:"sleep.", answer:"to"},
+        {text:"She's buying a present", options:["to","for"], suffix:"her brother.", answer:"for"}
+      ]
+    },
+    { type:'match', id:'t16ex3', tag:'16.3', title:"Match the use to the example", instr:"Click a use on the left, then click the sentence that shows it on the right.",
+      leftLabel:"Use", rightLabel:"Example sentence",
+      pairs:[
+        {desc:"Direction: movement towards a place", key:"dir", label:"I'm going to the dentist at four o'clock."},
+        {desc:"Length of time: how long something lasts", key:"time", label:"We waited for an hour outside the cinema."},
+        {desc:"Purpose with a noun or an -ing verb", key:"purp", label:"I need a knife for cutting the bread."},
+        {desc:"Giving something to somebody", key:"give", label:"She gave the parcel to the man at the door."},
+        {desc:"Buying or making something for somebody", key:"buy", label:"I made this cake for my best friend."},
+        {desc:"Exchanging one thing for another", key:"exch", label:"I exchanged my dollars for pounds at the bank."}
       ]
     }
   ]
