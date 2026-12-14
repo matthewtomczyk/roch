@@ -346,7 +346,7 @@
   <div class="top-masthead-inner">
     <p class="kicker">Interactive workbook for Roch</p>
     <h1>Unit 1 Interactive Workbook</h1>
-    <p class="progress-note">16 interactive units &mdash; grammar, vocabulary, reading, and practice.</p>
+    <p class="progress-note">17 interactive units &mdash; grammar, vocabulary, reading, and practice.</p>
   </div>
 </div>
 
@@ -362,7 +362,7 @@
 <div class="wrap">
   <div class="closing-note">
     <h3>Keep Practising!</h3>
-    <p>16 essential units completed &mdash; review your answers, master the rules, and check back for more units soon.</p>
+    <p>17 essential units completed &mdash; review your answers, master the rules, and check back for more units soon.</p>
   </div>
   <footer>
     Original explanations, examples, and exercises by the author. Diagrams on this page are original illustrations, redrawn for this workbook.
@@ -1924,6 +1924,103 @@ const TOPICS = [
         {desc:"Giving something to somebody", key:"give", label:"She gave the parcel to the man at the door."},
         {desc:"Buying or making something for somebody", key:"buy", label:"I made this cake for my best friend."},
         {desc:"Exchanging one thing for another", key:"exch", label:"I exchanged my dollars for pounds at the bank."}
+      ]
+    }
+  ]
+},
+
+/* =========================================================
+   Unit 17: I Wish – Regrets and Past Desires
+   ========================================================= */
+{ id:'t17', num:17, title:"I wish",
+  blocks:[
+    {type:'p', html:"We use <strong>wish</strong> to talk about <strong>regrets</strong> and <strong>past desires</strong> &mdash; situations that are not the way we would like them to be. After <strong>wish</strong>, English <strong>moves the verb one step back in time</strong>: we use the <strong>past</strong> to talk about the <strong>present</strong>, and the <strong>past perfect</strong> (<i>had + past participle</i>) to talk about the <strong>past</strong>."},
+    {type:'reftable', headers:["Use","Structure","Example"], rows:[
+      ["<strong>Regret about the present</strong> (a situation now)","wish + <strong>past simple</strong>","I <strong>wish I knew</strong> Paul's phone number. (I don't know it)"],
+      ["<strong>A present desire</strong> (something impossible now)","wish + <strong>could / were / had</strong>","Do you ever <strong>wish you could fly</strong>? (you can't fly)"],
+      ["<strong>Regret about the past</strong> (something that happened)","wish + <strong>had + past participle</strong>","I <strong>wish I had studied</strong> medicine at university."],
+      ["<strong>Complaint / annoyance</strong> (wanting something to change)","wish + <strong>would + base verb</strong>","I <strong>wish you would stop</strong> interrupting me!"]
+    ]},
+    {type:'bubbles', items:[
+      "I <b>wish I knew</b> Paul's phone number. (I don't know it and I regret this)",
+      "Do you ever <b>wish you could fly</b>? (you can't fly)",
+      "It's very crowded here. I <b>wish there weren't</b> so many people.",
+      "I <b>wish I didn't have to work</b> tomorrow, but unfortunately I do.",
+      "I <b>wish I had an umbrella</b> &mdash; look at this rain!"
+    ]},
+    {type:'notes', items:[
+      "<b>The golden rule: after 'wish', move one step back in time.</b>",
+      "&bull; <b>Present situation you don't like</b> &rarr; use the <b>past simple</b>: <i>I wish I <b>lived</b> here</i> (= I don't live here).",
+      "&bull; <b>Thing that happened in the past</b> &rarr; use the <b>past perfect</b>: <i>I wish I <b>hadn't sold</b> my bike</i> (= but I did sell it).",
+      "<b>Use 'were' for every subject</b> in formal English: <i>I wish I <b>were</b> taller</i>, <i>I wish he <b>were</b> here</i>.",
+      "<b>Never use 'would' after wish for your own situation:</b> &times; <i>I wish I would be rich</i> &rarr; &radic; <i>I wish I <b>were</b> rich</i>. Use <b>would</b> only when you want <b>somebody else (or something) to change</b>: <i>I wish you <b>would stop</b> shouting</i>.",
+      "<b>Compare:</b> <i>I'm <b>glad</b> I live here</i> (true &mdash; I'm happy) vs <i>I <b>wish</b> I lived here</i> (not true &mdash; unfortunately I don't)."
+    ]},
+    {type:'image', src:"wish.png", alt:"Grammar explanation: we use the past after wish (I wish I knew / I wish you were). Examples: I wish I knew Paul's phone number; Do you ever wish you could fly; I wish there weren't so many people; I wish I didn't have to work tomorrow. Compare: I'm glad I live here / I wish I lived here. Illustration: a person saying I wish I had an umbrella.", caption:"After 'wish' we use the past: I wish I had an umbrella. (I don't have one &mdash; I regret this.)"
+    },
+    {type:'mistakes',
+      wrong:[
+        "I wish I am taller than my brother.",
+        "I wish I can speak Japanese fluently.",
+        "I wish I would be a pilot.",
+        "I wish you would to stop making that noise!",
+        "I wish I didn't buy that expensive jacket.",
+        "I wish I knew where I have put my keys yesterday."
+      ],
+      right:[
+        "I wish I were taller than my brother. (after 'wish' use the past form, not the present)",
+        "I wish I could speak Japanese fluently. ('can' becomes 'could' after wish)",
+        "I wish I were a pilot. (never use 'would' after wish for your own situation)",
+        "I wish you would stop making that noise! (base verb after 'would', no 'to')",
+        "I wish I hadn't bought that expensive jacket. (regret about the past: wish + had + past participle)",
+        "I wish I knew where I had put my keys yesterday. (past regret: past perfect for the second event)"
+      ]
+    }
+  ],
+  exercises:[
+    { type:'cloze', id:'t17ex1', tag:'17.1', title:"Complete after wish", instr:"Put the verb in brackets into the correct form after wish.",
+      lines:[
+        "I wish I {0|given:knew} Paul's phone number. (know)",
+        "I wish I {1} (be) taller so that I could play basketball.",
+        "Do you ever wish you {2} (can) travel back in time?",
+        "It's raining again. I wish I {3} (take) an umbrella this morning.",
+        "I wish I {4} (not buy) that expensive jacket &mdash; I never wear it.",
+        "We wish there {5} (be) fewer people in the park today.",
+        "I wish you {6} (stop) interrupting me while I am speaking.",
+        "My parents wish I {7} (study) medicine at university."
+      ],
+      answers:[
+        ["knew"],
+        ["were"],
+        ["could"],
+        ["had taken"],
+        ["hadn't bought","had not bought"],
+        ["were"],
+        ["would stop"],
+        ["had studied"]
+      ]
+    },
+    { type:'choice', id:'t17ex2', tag:'17.2', title:"Choose the correct form after wish", instr:"Select the correct option to complete each sentence.", shuffle:true,
+      qs:[
+        {text:"I wish I", options:["knew","know"], suffix:"what to do in this situation.", answer:"knew"},
+        {text:"I wish I", options:["can","could"], suffix:"fly like a bird.", answer:"could"},
+        {text:"I wish I", options:["had studied","would study"], suffix:"medicine at university instead of law.", answer:"had studied"},
+        {text:"It's so crowded here. I wish there", options:["weren't","aren't"], suffix:" so many people.", answer:"weren't"},
+        {text:"I wish you", options:["would stop","will stop"], suffix:"making that awful noise upstairs!", answer:"would stop"},
+        {text:"I wish I", options:["hadn't told","didn't tell"], suffix:"him the truth yesterday.", answer:"hadn't told"},
+        {text:"She wishes she", options:["were","is"], suffix:"a little bit taller.", answer:"were"}
+      ]
+    },
+    { type:'match', id:'t17ex3', tag:'17.3', title:"Match the situation to the wish", instr:"Click a situation on the left, then click the matching wish sentence on the right.",
+      leftLabel:"Situation", rightLabel:"Wish sentence",
+      pairs:[
+        {desc:"You don't know his number and you regret it", key:"knew", label:"I wish I knew Paul's phone number."},
+        {desc:"You can't fly, but you would like to", key:"fly", label:"Do you ever wish you could fly?"},
+        {desc:"There are a lot of people here and you don't like it", key:"crowd", label:"I wish there weren't so many people."},
+        {desc:"You have to work tomorrow, but you don't want to", key:"work", label:"I wish I didn't have to work tomorrow."},
+        {desc:"You bought a jacket in the past and now you regret it", key:"jacket", label:"I wish I hadn't bought that jacket."},
+        {desc:"Somebody keeps interrupting you and you want them to stop", key:"interrupt", label:"I wish you would stop interrupting me."},
+        {desc:"You don't live here, but you would like to", key:"live", label:"I wish I lived here."}
       ]
     }
   ]
