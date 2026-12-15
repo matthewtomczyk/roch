@@ -308,6 +308,10 @@
   .word-table td{ vertical-align:middle; }
   .word-table td:first-child{ font-weight:600; white-space:nowrap; position:sticky; left:0; background:var(--panel); z-index:1; }
   .word-table thead th:first-child{ position:sticky; left:0; background:var(--panel); z-index:2; }
+  .imglabel-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:18px; margin-top:6px; }
+  .imglabel-card{ margin:0; text-align:center; }
+  .imglabel-card img{ width:100%; height:120px; object-fit:cover; display:block; border:1px solid var(--line); border-radius:8px; background:var(--paper); }
+  .imglabel-card .blank{ width:100%; box-sizing:border-box; margin-top:8px; text-align:center; }
 
   /* Pronunciation practice */
   .pron-card{
@@ -351,7 +355,7 @@
   <div class="top-masthead-inner">
     <p class="kicker">Interactive workbook for Roch</p>
     <h1>Unit 1 Interactive Workbook</h1>
-    <p class="progress-note">18 interactive units &mdash; grammar, vocabulary, reading, and practice.</p>
+    <p class="progress-note">19 interactive units &mdash; grammar, vocabulary, reading, and practice.</p>
   </div>
 </div>
 
@@ -367,7 +371,7 @@
 <div class="wrap">
   <div class="closing-note">
     <h3>Keep Practising!</h3>
-    <p>18 essential units completed &mdash; review your answers, master the rules, and check back for more units soon.</p>
+    <p>19 essential units completed &mdash; review your answers, master the rules, and check back for more units soon.</p>
   </div>
   <footer>
     Original explanations, examples, and exercises by the author. Diagrams on this page are original illustrations, redrawn for this workbook.
@@ -2193,6 +2197,104 @@ const TOPICS = [
       ]
     }
   ]
+},
+
+/* =========================================================
+   Unit 19: Homes – Types of Houses
+   ========================================================= */
+{ id:'t19', num:19, title:"Homes",
+  blocks:[
+    {type:'p', html:"Every home is different. Some homes are <strong>big</strong> and some are <strong>small</strong>. Some are in the <strong>city</strong> and some are in the <strong>country</strong>. In this unit you will learn eight kinds of home."},
+    {type:'reading', title:"Homes Around the World", html:`
+      <p>People live in many different homes. In the city, families live in an <strong>apartment</strong> or a <strong>duplex</strong>. In the country you can see a <strong>cottage</strong> or a <strong>bungalow</strong>.</p>
+      <p>Some homes are very special. A <strong>log cabin</strong> is made of wood and stands in the forest. A <strong>lighthouse</strong> is a tall tower by the sea. A <strong>villa</strong> is a big house in a hot, sunny place. And a <strong>terrace</strong> house is one house in a long row of houses.</p>
+    `},
+    {type:'reftable', headers:["Home","About it"], rows:[
+      ["<strong>apartment</strong>","a home in a big building with other families"],
+      ["<strong>bungalow</strong>","a small house with only one floor"],
+      ["<strong>cottage</strong>","a small house in the country, often with a pointed roof"],
+      ["<strong>duplex</strong>","one building with two homes and two front doors"],
+      ["<strong>log cabin</strong>","a house made of wooden logs, usually in the forest"],
+      ["<strong>lighthouse</strong>","a tall tower by the sea that helps ships"],
+      ["<strong>terrace</strong>","one house in a long row of houses joined together"],
+      ["<strong>villa</strong>","a big, beautiful house, often in a warm, sunny place"]
+    ]},
+    {type:'bubbles', items:[
+      "We live in an <b>apartment</b> on the top floor.",
+      "My grandmother lives in a little <b>cottage</b> in the country.",
+      "A <b>lighthouse</b> stands on the rocks by the sea.",
+      "The <b>log cabin</b> is in the forest. It is made of wood!"
+    ]},
+    {type:'notes', items:[
+      "Use <b>an</b> before a vowel sound: <b>an apartment</b>, <b>an old cottage</b> &mdash; but <b>a bungalow</b>, <b>a villa</b>.",
+      "<b>log cabin</b> is two words: <i>We stayed in a log cabin.</i>",
+      "<b>terrace</b> means one house in a long row of houses."
+    ]},
+    {type:'mistakes',
+      wrong:[
+        "I live in a apartment.",
+        "The duplex has two door.",
+        "A lighthouse is a house in the sea.",
+        "My cottage have a red roof."
+      ],
+      right:[
+        "I live in an apartment. (use 'an' before a vowel sound)",
+        "The duplex has two doors. (after 'two', use the plural)",
+        "A lighthouse is a house by the sea. ('by' means next to)",
+        "My cottage has a red roof. ('it has', not 'it have')"
+      ]
+    },
+    {type:'exercise', id:'t19ex1'},
+    {type:'exercise', id:'t19ex2'},
+    {type:'exercise', id:'t19ex3'}
+  ],
+  exercises:[
+    { type:'imglabel', id:'t19ex1', tag:'19.1', title:"What home is it?", instr:"Type the name of each home under its picture.",
+      items:[
+        {src:"apartment.png", alt:"A house with a porch and steps", answer:["apartment"]},
+        {src:"bungalow.png", alt:"A building with two front doors", answer:["bungalow"]},
+        {src:"cottage.png", alt:"An old cottage with a pointed roof", answer:["cottage"]},
+        {src:"duplex.png", alt:"A tall building with balconies", answer:["duplex"]},
+        {src:"log cabin.png", alt:"A wooden house in the forest", answer:["log cabin","cabin"]},
+        {src:"lighthouse.png", alt:"A lighthouse by the sea", answer:["lighthouse"]},
+        {src:"terrace.png", alt:"A row of houses joined together", answer:["terrace","terraced house"]},
+        {src:"villa.png", alt:"A big villa with palm trees", answer:["villa"]}
+      ]
+    },
+    { type:'cloze', id:'t19ex2', tag:'19.2', title:"Complete the sentences", instr:"Fill in each blank with the correct home from the box.",
+      bank:["apartment","bungalow","cottage","duplex","log cabin","lighthouse","villa","terrace"],
+      lines:[
+        "We live in an {0} on the fifth floor.",
+        "A {1} has only one floor.",
+        "Grandmother lives in a pretty little {2} in the country.",
+        "A {3} has two homes and two front doors.",
+        "A {4} is made of wood and stands in the forest.",
+        "A tall {5} helps ships find the way.",
+        "The {6} is a big house in a hot, sunny place.",
+        "One house in a long row is a {7} house."
+      ],
+      answers:[
+        ["apartment"],
+        ["bungalow"],
+        ["cottage"],
+        ["duplex"],
+        ["log cabin"],
+        ["lighthouse"],
+        ["villa"],
+        ["terrace","terraced"]
+      ]
+    },
+    { type:'choice', id:'t19ex3', tag:'19.3', title:"Choose the correct word", instr:"Select the correct word to complete each sentence.", shuffle:true,
+      qs:[
+        {text:"We live in an", options:["apartment","bungalow"], suffix:"on the third floor.", answer:"apartment"},
+        {text:"My grandmother lives in a little", options:["cottage","duplex"], suffix:"in the country.", answer:"cottage"},
+        {text:"A lighthouse is a tall tower by the", options:["sea","forest"], suffix:".", answer:"sea"},
+        {text:"A bungalow has only one", options:["floor","roof"], suffix:".", answer:"floor"},
+        {text:"A", options:["villa","cottage"], suffix:"is a big, beautiful house with a garden.", answer:"villa"},
+        {text:"We slept in a wooden house in the forest. It was a", options:["log cabin","lighthouse"], suffix:".", answer:"log cabin"}
+      ]
+    }
+  ]
 }
 
 ];
@@ -2266,6 +2368,15 @@ function renderApp(){
         }).join('');
         EX[ex.id] = tAnswers;
         exDiv.innerHTML = '<h3><span class="exercise-num">'+ex.tag+'</span>'+ex.title+'</h3><p class="instructions">'+ex.instr+'</p><div class="word-table"><table class="ref-table"><thead><tr><th>Word</th>'+ex.headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rowHtml+'</tbody></table></div><div class="exercise-controls">'+controls+'</div>';
+      } else if(ex.type==='imglabel'){
+        controls = '<button class="btn" onclick="checkExercise(\''+ex.id+'\')">Check answers</button> <button class="btn secondary" onclick="revealExercise(\''+ex.id+'\')">Reveal answers</button> <button class="btn secondary" onclick="resetExercise(\''+ex.id+'\')">Reset</button> <span class="score" id="'+ex.id+'-score"></span>';
+        const lAnswers = [];
+        const cardHtml = ex.items.map((it,i)=>{
+          lAnswers.push(it.answer);
+          return '<figure class="imglabel-card"><img src="'+it.src+'" alt="'+(it.alt||'')+'" loading="lazy"><input class="blank" type="text" data-idx="'+i+'" autocomplete="off"></figure>';
+        }).join('');
+        EX[ex.id] = lAnswers;
+        exDiv.innerHTML = '<h3><span class="exercise-num">'+ex.tag+'</span>'+ex.title+'</h3><p class="instructions">'+ex.instr+'</p><div class="imglabel-grid">'+cardHtml+'</div><div class="exercise-controls">'+controls+'</div>';
       }
       const slot = bodyWrap.querySelector('#slot-'+ex.id);
       if(slot) slot.replaceWith(exDiv); else bodyWrap.appendChild(exDiv);
