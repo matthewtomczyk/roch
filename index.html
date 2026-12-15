@@ -303,6 +303,11 @@
   .ref-table{ width:100%; border-collapse:collapse; margin:18px 0; font-size:.94rem; }
   .ref-table th, .ref-table td{ text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); }
   .ref-table th{ font-family:"Poppins",sans-serif; font-size:.78rem; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-faint); }
+  .word-table{ overflow-x:auto; }
+  .word-table .blank{ width:100%; min-width:110px; box-sizing:border-box; }
+  .word-table td{ vertical-align:middle; }
+  .word-table td:first-child{ font-weight:600; white-space:nowrap; position:sticky; left:0; background:var(--panel); z-index:1; }
+  .word-table thead th:first-child{ position:sticky; left:0; background:var(--panel); z-index:2; }
 
   /* Pronunciation practice */
   .pron-card{
@@ -2082,7 +2087,9 @@ const TOPICS = [
 
       <p>Finally, we remembered that we were only guests in this place. <strong>For the benefit of</strong> other visitors &mdash; and of the animals and plants that live here &mdash; we agreed to <strong>respect the guidelines</strong> and to <strong>dispose of</strong> everything properly. We wanted to <strong>minimise the impact of</strong> our visit <strong>on</strong> the park, and small choices like these make tourism more <strong>sustainable</strong>. They help to <strong>sustain</strong> the beauty of the forest for future generations. The staff at the visitor centre were extremely <strong>helpful</strong> and gave us a map of the <strong>trails</strong>, and our quiet weekend in the woods was a very <strong>welcome</strong> break from the noisy city.</p>
     `},
-    {type:'exercise', id:'t18ex5'}
+    {type:'exercise', id:'t18ex5'},
+    {type:'exercise', id:'t18ex6'},
+    {type:'exercise', id:'t18ex7'}
   ],
   exercises:[
     { type:'choice', id:'t18ex1', tag:'18.1', title:"Reading comprehension: A Responsible Weekend (Part 1)", instr:"Select the correct answer based on the first part of the passage.",
@@ -2160,6 +2167,28 @@ const TOPICS = [
         {text:"What do small, thoughtful choices like these do?", options:["They make tourism more sustainable and help to sustain the park for the future","They make holidays more expensive for everyone"], suffix:"", answer:"They make tourism more sustainable and help to sustain the park for the future"},
         {text:"What did the staff at the visitor centre give the family?", options:["A map of the trails","A free ticket to the museum"], suffix:"", answer:"A map of the trails"}
       ]
+    },
+    { type:'table', id:'t18ex6', tag:'18.6', title:"Word families: environment, sustainability, disposal", instr:"Complete the table with the verb, adjective and adverb forms of each word. Some forms do not exist &mdash; leave those cells empty or write &ldquo;&mdash;&rdquo;.",
+      headers:["Verb","Adjective","Adverb"],
+      rows:[
+        {word:"environment", cells:[null,"environmental","environmentally"]},
+        {word:"sustainability", cells:["sustain","sustainable","sustainably"]},
+        {word:"disposal", cells:["dispose","disposable",null]}
+      ]
+    },
+    { type:'choice', id:'t18ex7', tag:'18.7', title:"Choose the correct form of the word", instr:"Select the correct form (noun, verb, adjective or adverb) to complete each sentence.", shuffle:true,
+      qs:[
+        {text:"We must protect the", options:["environment","environmentally"], suffix:"for future generations.", answer:"environment"},
+        {text:"The", options:["environment","environmental"], suffix:"impact of cars is huge.", answer:"environmental"},
+        {text:"Cycling is a", options:["sustainable","sustainably"], suffix:"way to travel.", answer:"sustainable"},
+        {text:"We must", options:["sustain","sustainable"], suffix:"the beauty of the forest for future generations.", answer:"sustain"},
+        {text:"Please", options:["dispose","disposable"], suffix:"of the old batteries &mdash; they are dangerous.", answer:"dispose"},
+        {text:"A", options:["disposable","disposal"], suffix:"cup is convenient, but bad for the planet.", answer:"disposable"},
+        {text:"The staff at the visitor centre were very", options:["helpful","helpfully"], suffix:"and gave us a map of the trails.", answer:"helpful"},
+        {text:"Please be", options:["respectful","respectfully"], suffix:"of the wildlife and other visitors.", answer:"respectful"},
+        {text:"Most plastic waste is completely", options:["avoidable","avoidably"], suffix:"&mdash; we can simply avoid it.", answer:"avoidable"},
+        {text:"Litter is", options:["harmful","harmfully"], suffix:"to animals and takes years to break down.", answer:"harmful"}
+      ]
     }
   ]
 }
@@ -2220,6 +2249,21 @@ function renderApp(){
       } else if(ex.type==='choice'){
         controls = '<button class="btn" onclick="checkChoice(\''+ex.id+'\')">Check answers</button> <button class="btn secondary" onclick="revealChoice(\''+ex.id+'\')">Reveal answers</button> <button class="btn secondary" onclick="resetChoice(\''+ex.id+'\')">Reset</button> <span class="score" id="'+ex.id+'-score"></span>';
         exDiv.innerHTML = '<h3><span class="exercise-num">'+ex.tag+'</span>'+ex.title+'</h3><p class="instructions">'+ex.instr+'</p><ul class="choice-list" id="'+ex.id+'-list"></ul><div class="exercise-controls">'+controls+'</div>';
+      } else if(ex.type==='table'){
+        controls = '<button class="btn" onclick="checkExercise(\''+ex.id+'\')">Check answers</button> <button class="btn secondary" onclick="revealExercise(\''+ex.id+'\')">Reveal answers</button> <button class="btn secondary" onclick="resetExercise(\''+ex.id+'\')">Reset</button> <span class="score" id="'+ex.id+'-score"></span>';
+        const tAnswers = [];
+        const noForm = ["—","–",""," ","none","no form","n/a","does not exist"];
+        const rowHtml = ex.rows.map(r=>{
+          const tds = r.cells.map(c=>{
+            const ans = (c===null) ? noForm : [c];
+            const idx = tAnswers.push(ans)-1;
+            const ph = (c===null) ? ' placeholder="—"' : '';
+            return '<td><input class="blank" type="text" data-idx="'+idx+'" autocomplete="off"'+ph+'></td>';
+          }).join('');
+          return '<tr><td>'+r.word+'</td>'+tds+'</tr>';
+        }).join('');
+        EX[ex.id] = tAnswers;
+        exDiv.innerHTML = '<h3><span class="exercise-num">'+ex.tag+'</span>'+ex.title+'</h3><p class="instructions">'+ex.instr+'</p><div class="word-table"><table class="ref-table"><thead><tr><th>Word</th>'+ex.headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rowHtml+'</tbody></table></div><div class="exercise-controls">'+controls+'</div>';
       }
       const slot = bodyWrap.querySelector('#slot-'+ex.id);
       if(slot) slot.replaceWith(exDiv); else bodyWrap.appendChild(exDiv);
