@@ -289,6 +289,8 @@
     display:block; width:auto; max-width:300px; max-height:200px;
     margin:0 0 6px 26px; border:1px solid var(--line); border-radius:8px; background:var(--paper);
   }
+  .choice-audio{ margin:0 0 6px 26px; }
+  .choice-audio audio{ display:block; width:100%; max-width:360px; }
   .choice-list .qnum{ font-family:"IBM Plex Mono",monospace; color:var(--ink-faint); font-size:.85rem; margin-right:4px; }
   .choice-pill{
     display:inline-block; padding:5px 13px; border-radius:16px; border:1.5px solid var(--line-strong);
@@ -511,7 +513,7 @@ function renderChoice(exId, qs, shuffle){
     let optsHtml = '';
     const opts = shuffle ? shuffleArr(q.options) : q.options;
     opts.forEach(opt=>{ optsHtml += '<span class="choice-pill" data-opt="'+opt+'">'+opt+'</span>'; });
-    li.innerHTML = (q.img ? '<img class="choice-img" src="'+q.img+'" alt="'+(q.alt||'')+'" loading="lazy">' : '') + '<span class="qnum">'+(i+1)+'</span> '+q.text+' '+optsHtml+' '+q.suffix;
+    li.innerHTML = (q.img ? '<img class="choice-img" src="'+q.img+'" alt="'+(q.alt||'')+'" loading="lazy">' : '') + (q.audio ? '<div class="choice-audio"><audio controls preload="metadata" src="'+q.audio+'"></audio></div>' : '') + '<span class="qnum">'+(i+1)+'</span> '+q.text+' '+optsHtml+' '+q.suffix;
     li.querySelectorAll('.choice-pill').forEach(pill=>{
       pill.onclick = ()=>{
         li.querySelectorAll('.choice-pill').forEach(p=>p.classList.remove('selected','correct','incorrect'));
@@ -2246,7 +2248,8 @@ const TOPICS = [
     },
     {type:'exercise', id:'t19ex1'},
     {type:'exercise', id:'t19ex2'},
-    {type:'exercise', id:'t19ex3'}
+    {type:'exercise', id:'t19ex3'},
+    {type:'exercise', id:'t19ex4'}
   ],
   exercises:[
     { type:'imglabel', id:'t19ex1', tag:'19.1', title:"What home is it?", instr:"Type the name of each home under its picture.",
@@ -2261,7 +2264,7 @@ const TOPICS = [
         {src:"villa.png", alt:"A big villa with palm trees", answer:["villa"]}
       ]
     },
-    { type:'cloze', id:'t19ex2', tag:'19.2', title:"Complete the sentences", instr:"Fill in each blank with the correct home from the box.",
+    { type:'cloze', id:'t19ex2', tag:'19.2', title:"Complete the sentences", instr:"Fill in each blank with the correct home from the box.", shuffleBank:true,
       bank:["apartment","bungalow","cottage","duplex","log cabin","lighthouse","villa","terrace"],
       lines:[
         "We live in an {0} on the fifth floor.",
@@ -2292,6 +2295,15 @@ const TOPICS = [
         {text:"A bungalow has only one", options:["floor","roof"], suffix:".", answer:"floor"},
         {text:"A", options:["villa","cottage"], suffix:"is a big, beautiful house with a garden.", answer:"villa"},
         {text:"We slept in a wooden house in the forest. It was a", options:["log cabin","lighthouse"], suffix:".", answer:"log cabin"}
+      ]
+    },
+    { type:'choice', id:'t19ex4', tag:'19.4', title:"Listen and complete", instr:"Listen to each recording, then click the word that completes the sentence.", shuffle:true,
+      qs:[
+        {audio:"bungalow.wav", text:"This person lives in a", options:["bungalow","duplex","log cabin"], suffix:".", answer:"bungalow"},
+        {audio:"apartment.wav", text:"This person lives in an", options:["apartment","villa","cottage"], suffix:".", answer:"apartment"},
+        {audio:"cottage.wav", text:"This person lives in a", options:["cottage","villa","terrace"], suffix:".", answer:"cottage"},
+        {audio:"duplex.wav", text:"This person lives in a", options:["duplex","bungalow","apartment"], suffix:".", answer:"duplex"},
+        {audio:"logcabin.wav", text:"This person lives in a", options:["log cabin","cottage","villa"], suffix:".", answer:"log cabin"}
       ]
     }
   ]
@@ -2389,7 +2401,7 @@ function renderApp(){
     t.exercises.forEach(ex=>{
       if(ex.type==='cloze'){
         EX[ex.id] = ex.answers;
-        if(ex.bank) buildBank(ex.id, ex.id+'-bank', ex.bank);
+        if(ex.bank) buildBank(ex.id, ex.id+'-bank', ex.shuffleBank ? shuffleArr(ex.bank) : ex.bank);
         buildTokenCloze(ex.id, ex.id+'-list', ex.lines);
       } else if(ex.type==='match'){
         renderMatch(ex.id, ex.pairs);
