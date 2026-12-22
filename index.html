@@ -357,7 +357,7 @@
   <div class="top-masthead-inner">
     <p class="kicker">Interactive workbook for Roch</p>
     <h1>Unit 1 Interactive Workbook</h1>
-    <p class="progress-note">19 interactive units &mdash; grammar, vocabulary, reading, and practice.</p>
+    <p class="progress-note">20 interactive units &mdash; grammar, vocabulary, reading, and practice.</p>
   </div>
 </div>
 
@@ -373,7 +373,7 @@
 <div class="wrap">
   <div class="closing-note">
     <h3>Keep Practising!</h3>
-    <p>19 essential units completed &mdash; review your answers, master the rules, and check back for more units soon.</p>
+    <p>20 essential units completed &mdash; review your answers, master the rules, and check back for more units soon.</p>
   </div>
   <footer>
     Original explanations, examples, and exercises by the author. Diagrams on this page are original illustrations, redrawn for this workbook.
@@ -2307,6 +2307,214 @@ const TOPICS = [
       ]
     }
   ]
+},
+
+/* =========================================================
+   Unit 20: Christmas
+   ========================================================= */
+{ id:'t20', num:20, title:"Christmas",
+  blocks:[
+    {type:'p', html:"Christmas is a special holiday celebrated all around the world. In this unit you will read about <strong>Christmas traditions</strong>, learn <strong>Christmas vocabulary</strong>, and practise <strong>ordinal numbers</strong> for dates."},
+    {type:'reading', title:"Christmas Around the World", html:`
+      <p>All around the world, children get <strong>presents</strong> for <strong>Christmas</strong>. In some countries, <strong>Santa Claus</strong> brings the presents, but in others the <strong>gifts</strong> are from the <strong>Three Kings</strong> or an <strong>old witch</strong>. The presents are put in different places: in <strong>shoes</strong>, <strong>stockings</strong> or under the <strong>Christmas tree</strong>. In <strong>Poland</strong>, children open their presents on <strong>Christmas Eve</strong>, after the <strong>evening meal</strong>. In the <strong>UK</strong> and the <strong>USA</strong>, everybody opens their presents on <strong>Christmas Day</strong>.</p>
+    `},
+    {type:'reftable', headers:["Word","What it means"], rows:[
+      ["<strong>presents</strong> (gifts)","things you get for Christmas"],
+      ["<strong>Santa Claus</strong>","a kind old man in a red suit who brings presents"],
+      ["<strong>the Three Kings</strong>","three kings who bring gifts in some countries"],
+      ["<strong>an old witch</strong>","an old woman who brings gifts in some stories"],
+      ["<strong>shoes</strong>","you can put small presents inside them"],
+      ["<strong>stockings</strong>","long socks where small presents are put"],
+      ["<strong>Christmas tree</strong>","a tree with lights and decorations; presents go under it"],
+      ["<strong>Christmas Eve</strong>","24th December, the day before Christmas Day"],
+      ["<strong>evening meal</strong>","the meal that families eat in the evening"],
+      ["<strong>Christmas Day</strong>","25th December, the special Christmas holiday"]
+    ]},
+    {type:'bubbles', items:[
+      "Children all around the world get <b>presents</b> for Christmas.",
+      "In some countries, <b>Santa Claus</b> brings the presents. In others, the gifts are from the <b>Three Kings</b> or an <b>old witch</b>.",
+      "Presents can be in <b>shoes</b>, in <b>stockings</b> or under the <b>Christmas tree</b>.",
+      "Children in Poland open their presents on <b>Christmas Eve</b>, after the <b>evening meal</b>."
+    ]},
+    {type:'notes', items:[
+      "<b>Christmas</b>, <b>Christmas Eve</b> and <b>Christmas Day</b> always start with a capital <b>C</b>.",
+      "<b>gift</b> and <b>present</b> mean the same thing: <i>Children get gifts / presents for Christmas.</i>",
+      "We put presents <b>in</b> shoes, <b>in</b> stockings or <b>under</b> the Christmas tree.",
+      "We open presents <b>on</b> Christmas Eve, <b>on</b> Christmas Day or <b>on</b> the 25th of December."
+    ]},
+    {type:'exercise', id:'t20ex1'},
+    {type:'p', html:"<strong>Ordinal numbers</strong> tell us the order of things: <strong>first</strong>, <strong>second</strong>, <strong>third</strong>&hellip; We use them for dates, like <em>on the 25th of December</em>. Here are the ordinal numbers from 1st to 31st, written out with a simple guide to saying them."},
+    {type:'reftable', headers:["#","Ordinal","In words","Say it"], rows:[
+      ["1","<strong>1st</strong>","first","FURST"],
+      ["2","<strong>2nd</strong>","second","SEK-uhnd"],
+      ["3","<strong>3rd</strong>","third","THURD"],
+      ["4","<strong>4th</strong>","fourth","FORTH"],
+      ["5","<strong>5th</strong>","fifth","FIFTH"],
+      ["6","<strong>6th</strong>","sixth","SIXTH"],
+      ["7","<strong>7th</strong>","seventh","SEV-uhnth"],
+      ["8","<strong>8th</strong>","eighth","AYTH"],
+      ["9","<strong>9th</strong>","ninth","NINTH"],
+      ["10","<strong>10th</strong>","tenth","TENTH"],
+      ["11","<strong>11th</strong>","eleventh","ih-LEV-uhnth"],
+      ["12","<strong>12th</strong>","twelfth","TWELFTH"],
+      ["13","<strong>13th</strong>","thirteenth","thur-TEENTH"],
+      ["14","<strong>14th</strong>","fourteenth","for-TEENTH"],
+      ["15","<strong>15th</strong>","fifteenth","fif-TEENTH"],
+      ["16","<strong>16th</strong>","sixteenth","six-TEENTH"],
+      ["17","<strong>17th</strong>","seventeenth","sev-uhn-TEENTH"],
+      ["18","<strong>18th</strong>","eighteenth","ay-TEENTH"],
+      ["19","<strong>19th</strong>","nineteenth","nine-TEENTH"],
+      ["20","<strong>20th</strong>","twentieth","TWEN-tee-uhth"],
+      ["21","<strong>21st</strong>","twenty-first","twen-tee-FURST"],
+      ["22","<strong>22nd</strong>","twenty-second","twen-tee-SEK-uhnd"],
+      ["23","<strong>23rd</strong>","twenty-third","twen-tee-THURD"],
+      ["24","<strong>24th</strong>","twenty-fourth","twen-tee-FORTH"],
+      ["25","<strong>25th</strong>","twenty-fifth","twen-tee-FIFTH"],
+      ["26","<strong>26th</strong>","twenty-sixth","twen-tee-SIXTH"],
+      ["27","<strong>27th</strong>","twenty-seventh","twen-tee-SEV-uhnth"],
+      ["28","<strong>28th</strong>","twenty-eighth","twen-tee-AYTH"],
+      ["29","<strong>29th</strong>","twenty-ninth","twen-tee-NINTH"],
+      ["30","<strong>30th</strong>","thirtieth","THUR-tee-uhth"],
+      ["31","<strong>31st</strong>","thirty-first","THUR-tee-FURST"]
+    ]},
+    {type:'notes', items:[
+      "<b>1st, 2nd and 3rd</b> are irregular: <b>first</b>, <b>second</b>, <b>third</b>. Most other ordinal numbers add <b>-th</b>: <b>four</b> &rarr; <b>fourth</b>.",
+      "Numbers ending in <b>1, 2 or 3</b> use <b>st, nd, rd</b>: <b>21st</b> twenty-first, <b>22nd</b> twenty-second, <b>23rd</b> twenty-third. But <b>11th, 12th and 13th</b> use <b>th</b>.",
+      "Spelling changes: <b>five</b> &rarr; <b>fifth</b>, <b>eight</b> &rarr; <b>eighth</b>, <b>nine</b> &rarr; <b>ninth</b>, <b>twelve</b> &rarr; <b>twelfth</b>, <b>twenty</b> &rarr; <b>twentieth</b>, <b>thirty</b> &rarr; <b>thirtieth</b>.",
+      "For dates we say <b>the</b> + ordinal + <b>of</b> + month: <i>on the 25th of December</i>. You can also write <i>on December 25th</i>.",
+      "Use <b>on</b> with dates and special days: <i>on the 24th of December</i>, <i>on Christmas Eve</i>, <i>on my birthday</i>."
+    ]},
+    {type:'mistakes',
+      wrong:[
+        "Children in Poland open presents in Christmas Eve.",
+        "My birthday is on the 3th of May.",
+        "Christmas Day is on the 25st of December.",
+        "My birthday is on the twenty-one of June."
+      ],
+      right:[
+        "Children in Poland open presents on Christmas Eve. (use 'on' with days and dates)",
+        "My birthday is on the 3rd of May. (3 takes 'rd' &rarr; third)",
+        "Christmas Day is on the 25th of December. (25 takes 'th' &rarr; twenty-fifth)",
+        "My birthday is on the twenty-first of June. (use the ordinal form: 21st = twenty-first)"
+      ]
+    },
+    {type:'exercise', id:'t20ex2'},
+    {type:'exercise', id:'t20ex3'},
+    {type:'exercise', id:'t20ex4'},
+    {type:'exercise', id:'t20ex5'},
+    {type:'exercise', id:'t20ex6'},
+    {type:'notes', items:[
+      "<b>Discussion:</b> Does your family celebrate Christmas? What do you usually do on Christmas Day?"
+    ]}
+  ],
+  exercises:[
+    { type:'choice', id:'t20ex1', tag:'20.1', title:"Quick quiz: Christmas Around the World", instr:"Select the correct answer based on the text.", shuffle:true,
+      qs:[
+        {text:"Who brings presents in some countries?", options:["Santa Claus","The Three Kings","An old witch"], suffix:"", answer:"Santa Claus"},
+        {text:"In other countries, who are the gifts from?", options:["The Three Kings or an old witch","Santa Claus's helpers","The children's parents"], suffix:"", answer:"The Three Kings or an old witch"},
+        {text:"Where are the presents put?", options:["In shoes, stockings or under the Christmas tree","On the table or in the garden","In the kitchen or in the car"], suffix:"", answer:"In shoes, stockings or under the Christmas tree"},
+        {text:"When do children in Poland open their presents?", options:["On Christmas Eve, after the evening meal","On Christmas Day, before breakfast","On New Year's Eve"], suffix:"", answer:"On Christmas Eve, after the evening meal"},
+        {text:"When does everybody open presents in the UK and the USA?", options:["On Christmas Day","On Christmas Eve","On the 24th of December"], suffix:"", answer:"On Christmas Day"},
+        {text:"Which sentence is true?", options:["In Poland, children open presents after the evening meal.","In the UK and the USA, everybody opens presents on Christmas Eve."], suffix:"", answer:"In Poland, children open presents after the evening meal."}
+      ]
+    },
+    { type:'match', id:'t20ex2', tag:'20.2', title:"Match the ordinal numbers", instr:"Click an ordinal number on the left, then click the matching word on the right.",
+      leftLabel:"Ordinal number", rightLabel:"In words",
+      pairs:[
+        {desc:"1st", key:"1", label:"first"},
+        {desc:"2nd", key:"2", label:"second"},
+        {desc:"3rd", key:"3", label:"third"},
+        {desc:"5th", key:"5", label:"fifth"},
+        {desc:"8th", key:"8", label:"eighth"},
+        {desc:"12th", key:"12", label:"twelfth"},
+        {desc:"20th", key:"20", label:"twentieth"},
+        {desc:"22nd", key:"22", label:"twenty-second"},
+        {desc:"24th", key:"24", label:"twenty-fourth"},
+        {desc:"31st", key:"31", label:"thirty-first"}
+      ]
+    },
+    { type:'choice', id:'t20ex3', tag:'20.3', title:"Choose the correct ordinal form", instr:"Select the correct spelling for each ordinal number.", shuffle:true,
+      qs:[
+        {text:"1st =", options:["first","oneth"], suffix:"", answer:"first"},
+        {text:"3rd =", options:["third","threeth"], suffix:"", answer:"third"},
+        {text:"5th =", options:["fifth","fiveth"], suffix:"", answer:"fifth"},
+        {text:"8th =", options:["eighth","eightth"], suffix:"", answer:"eighth"},
+        {text:"9th =", options:["ninth","nineth"], suffix:"", answer:"ninth"},
+        {text:"12th =", options:["twelfth","twelveth"], suffix:"", answer:"twelfth"},
+        {text:"20th =", options:["twentieth","twentyth"], suffix:"", answer:"twentieth"},
+        {text:"21st =", options:["twenty-first","twenty-oneth"], suffix:"", answer:"twenty-first"},
+        {text:"23rd =", options:["twenty-third","twenty-threeth"], suffix:"", answer:"twenty-third"},
+        {text:"30th =", options:["thirtieth","thirtyth"], suffix:"", answer:"thirtieth"},
+        {text:"31st =", options:["thirty-first","thirty-oneth"], suffix:"", answer:"thirty-first"}
+      ]
+    },
+    { type:'cloze', id:'t20ex4', tag:'20.4', title:"Ordinal numbers in dates", instr:"Complete each sentence with the correct ordinal number. The number in brackets tells you which ordinal to write. Write the word (e.g. twenty-fourth) or the short form (e.g. 24th).",
+      lines:[
+        "Children in Poland open presents on the {0} of December. (24)",
+        "In the UK and the USA, everybody opens presents on the {1} of December. (25)",
+        "New Year's Day is on the {2} of January. (1)",
+        "St Valentine's Day is on the {3} of February. (14)",
+        "My birthday is on the {4} of June. (12)",
+        "My friend's birthday is on the {5} of March. (3)",
+        "Halloween is on the {6} of October. (31)",
+        "The school year starts on the {7} of September. (2)",
+        "My cousin's birthday is on the {8} of April. (21)",
+        "My mum's birthday is on the {9} of May. (8)"
+      ],
+      answers:[
+        ["twenty-fourth","24th"],
+        ["twenty-fifth","25th"],
+        ["first","1st"],
+        ["fourteenth","14th"],
+        ["twelfth","12th"],
+        ["third","3rd"],
+        ["thirty-first","31st"],
+        ["second","2nd"],
+        ["twenty-first","21st"],
+        ["eighth","8th"]
+      ]
+    },
+    { type:'imglabel', id:'t20ex5', tag:'20.5', title:"Christmas picture matching", instr:"Type the correct Christmas word under each picture.", shuffleBank:true,
+      bank:["present","Santa","snowman","sleigh","stocking","reindeer","cracker","Christmas tree","mince pie","tinsel","Christmas pudding","holly"],
+      items:[
+        {src:"santa.png", alt:"Santa Claus in a red suit with a white beard", answer:["santa","santa claus"]},
+        {src:"sleigh.png", alt:"A red sleigh with runners", answer:["sleigh"]},
+        {src:"snowman.png", alt:"A snowman with a hat, scarf and broom", answer:["snowman"]},
+        {src:"mince-pie.png", alt:"A mince pie with holly on top", answer:["mince pie"]},
+        {src:"reindeer.png", alt:"A reindeer with antlers", answer:["reindeer"]},
+        {src:"tinsel.png", alt:"Blue tinsel for decorating a Christmas tree", answer:["tinsel"]},
+        {src:"christmas-pudding.png", alt:"A Christmas pudding with holly on a red plate", answer:["christmas pudding","pudding"]},
+        {src:"stocking.png", alt:"A red Christmas stocking with a reindeer on it", answer:["stocking","christmas stocking"]},
+        {src:"christmas-tree.png", alt:"A decorated Christmas tree with presents under it", answer:["christmas tree"]},
+        {src:"cracker.png", alt:"A red and gold Christmas cracker", answer:["cracker","christmas cracker"]},
+        {src:"present.png", alt:"A white present with a red ribbon", answer:["present","gift"]},
+        {src:"holly.png", alt:"Green holly leaves with red berries", answer:["holly"]}
+      ]
+    },
+    { type:'cloze', id:'t20ex6', tag:'20.6', title:"Christmas vocabulary: gap fill", instr:"Write a word or words to complete each sentence.", shuffleBank:true,
+      bank:["present","Santa","snowman","sleigh","stocking","reindeer","cracker","Christmas tree","mince pie","tinsel","Christmas pudding","holly"],
+      lines:[
+        "A {0} is made of snow and sometimes has a carrot for a nose.",
+        "The form of transport that Santa uses is called a {1}.",
+        "{2} is a long and colourful decoration found on a Christmas tree.",
+        "Santa has eight {3} to help pull his sleigh.",
+        "When two people pull a {4}, it makes a loud bang.",
+        "The large sock in which you can find your presents is called a {5}.",
+        "People use green leaves called {6} as decorations at Christmas time.",
+        "{7} is the old man with a white beard who has lots of presents to give away."
+      ],
+      answers:[
+        ["snowman"],
+        ["sleigh"],
+        ["tinsel"],
+        ["reindeer"],
+        ["cracker"],
+        ["stocking"],
+        ["holly"],
+        ["Santa","Santa Claus"]
+      ]
+    }
+  ]
 }
 
 ];
@@ -2388,7 +2596,7 @@ function renderApp(){
           return '<figure class="imglabel-card"><img src="'+it.src+'" alt="'+(it.alt||'')+'" loading="lazy"><input class="blank" type="text" data-idx="'+i+'" autocomplete="off"></figure>';
         }).join('');
         EX[ex.id] = lAnswers;
-        exDiv.innerHTML = '<h3><span class="exercise-num">'+ex.tag+'</span>'+ex.title+'</h3><p class="instructions">'+ex.instr+'</p><div class="imglabel-grid">'+cardHtml+'</div><div class="exercise-controls">'+controls+'</div>';
+        exDiv.innerHTML = '<h3><span class="exercise-num">'+ex.tag+'</span>'+ex.title+'</h3><p class="instructions">'+ex.instr+'</p>' + (ex.bank ? '<div class="word-bank" id="'+ex.id+'-bank"></div>' : '') + '<div class="imglabel-grid">'+cardHtml+'</div><div class="exercise-controls">'+controls+'</div>';
       }
       const slot = bodyWrap.querySelector('#slot-'+ex.id);
       if(slot) slot.replaceWith(exDiv); else bodyWrap.appendChild(exDiv);
@@ -2407,6 +2615,8 @@ function renderApp(){
         renderMatch(ex.id, ex.pairs);
       } else if(ex.type==='choice'){
         renderChoice(ex.id, ex.qs, ex.shuffle);
+      } else if(ex.type==='imglabel'){
+        if(ex.bank) buildBank(ex.id, ex.id+'-bank', ex.shuffleBank ? shuffleArr(ex.bank) : ex.bank);
       }
     });
   });
