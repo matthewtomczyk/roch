@@ -291,6 +291,8 @@
   }
   .choice-audio{ margin:0 0 6px 26px; }
   .choice-audio audio{ display:block; width:100%; max-width:360px; }
+  .exercise-audio{ margin:0 0 16px; }
+  .exercise-audio audio{ display:block; width:100%; max-width:420px; }
   .choice-list .qnum{ font-family:"IBM Plex Mono",monospace; color:var(--ink-faint); font-size:.85rem; margin-right:4px; }
   .choice-pill{
     display:inline-block; padding:5px 13px; border-radius:16px; border:1.5px solid var(--line-strong);
@@ -2403,6 +2405,7 @@ const TOPICS = [
     {type:'exercise', id:'t20ex4'},
     {type:'exercise', id:'t20ex5'},
     {type:'exercise', id:'t20ex6'},
+    {type:'exercise', id:'t20ex7'},
     {type:'notes', items:[
       "<b>Discussion:</b> Does your family celebrate Christmas? What do you usually do on Christmas Day?"
     ]}
@@ -2513,6 +2516,15 @@ const TOPICS = [
         ["holly"],
         ["Santa","Santa Claus"]
       ]
+    },
+    { type:'choice', id:'t20ex7', tag:'20.7', title:"Listening: Christmas around the world", instr:"Listen to the recording and choose the correct option for each sentence.", audio:"Christmas.wav", shuffle:true,
+      qs:[
+        {text:"In Germany, people visit Christmas", options:["beaches","markets"], suffix:".", answer:"markets"},
+        {text:"In Mexico, people celebrate with music, food and", options:["snowmen","piñatas"], suffix:".", answer:"piñatas"},
+        {text:"In Japan, many families eat", options:["pizza","KFC"], suffix:"on Christmas Eve.", answer:"KFC"},
+        {text:"In Australia, Christmas takes place during", options:["winter","summer"], suffix:".", answer:"summer"},
+        {text:"In Italy, La Befana brings", options:["presents","sweets"], suffix:"to children.", answer:"sweets"}
+      ]
     }
   ]
 }
@@ -2572,7 +2584,7 @@ function renderApp(){
         exDiv.innerHTML = '<h3><span class="exercise-num">'+ex.tag+'</span>'+ex.title+'</h3><p class="instructions">'+ex.instr+'</p><div class="match-grid"><div class="match-col"><h4>'+ex.leftLabel+'</h4><div id="'+ex.id+'-left"></div></div><div class="match-col"><h4>'+ex.rightLabel+'</h4><div id="'+ex.id+'-right"></div></div></div><div class="exercise-controls">'+controls+'</div>';
       } else if(ex.type==='choice'){
         controls = '<button class="btn" onclick="checkChoice(\''+ex.id+'\')">Check answers</button> <button class="btn secondary" onclick="revealChoice(\''+ex.id+'\')">Reveal answers</button> <button class="btn secondary" onclick="resetChoice(\''+ex.id+'\')">Reset</button> <span class="score" id="'+ex.id+'-score"></span>';
-        exDiv.innerHTML = '<h3><span class="exercise-num">'+ex.tag+'</span>'+ex.title+'</h3><p class="instructions">'+ex.instr+'</p><ul class="choice-list" id="'+ex.id+'-list"></ul><div class="exercise-controls">'+controls+'</div>';
+        exDiv.innerHTML = '<h3><span class="exercise-num">'+ex.tag+'</span>'+ex.title+'</h3><p class="instructions">'+ex.instr+'</p>' + (ex.audio ? '<div class="exercise-audio"><audio controls preload="metadata" src="'+ex.audio+'"></audio></div>' : '') + '<ul class="choice-list" id="'+ex.id+'-list"></ul><div class="exercise-controls">'+controls+'</div>';
       } else if(ex.type==='table'){
         controls = '<button class="btn" onclick="checkExercise(\''+ex.id+'\')">Check answers</button> <button class="btn secondary" onclick="revealExercise(\''+ex.id+'\')">Reveal answers</button> <button class="btn secondary" onclick="resetExercise(\''+ex.id+'\')">Reset</button> <span class="score" id="'+ex.id+'-score"></span>';
         const tAnswers = [];
